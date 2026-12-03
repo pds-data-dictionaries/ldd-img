@@ -297,9 +297,10 @@
     - Added new class "Time_Delay_Integration" and associated attributes (R. Alanis)
     - Added new class "Framelets" and associated attributes (R. Alanis)
     - Added new class "Framelet" and associated attributes (R. Alanis)
-    
+    - Added new attribute "throughput_correction" to Radiometric_Correction Class (R. Alanis)
+    - Updated "Time_Delay_Integration" Class to inherit from Data Processing (R. Alanis)
   </comment>
-  <last_modification_date_time>2026-11-19T23:00Z</last_modification_date_time>
+  <last_modification_date_time>2026-12-03T23:00Z</last_modification_date_time>
 
 
 
@@ -5323,6 +5324,26 @@
     </DD_Value_Domain>
   </DD_Attribute>
   
+    <DD_Attribute>
+    <name>throughput_correction</name>
+    <version_id>1.0</version_id>
+    <local_identifier>throughput_correction</local_identifier>
+    <nillable_flag>true</nillable_flag>
+    <submitter_name>Rafael Alanis</submitter_name>
+    <definition>Multiplicative correction factor used to accommodate optical throughput reduction,
+    	such as from dust buildup on the front of the lens. The correction may be wavelength, camera,
+    	and time dependent. A factor of 1.0 means no correction applied, with dust accumulation resulting
+    	in numbers greater than 1.0.
+    	
+    	Mars 2020 nuance: On Mars 2020, this is used to characterize dust on the Mastcam-Z outermost lens element,
+    	and varies temporally and by wavelength and camera.</definition>
+    <DD_Value_Domain>
+      <enumeration_flag>false</enumeration_flag>
+      <value_data_type>ASCII_Real</value_data_type>
+      <unit_of_measure_type>Units_of_None</unit_of_measure_type>
+    </DD_Value_Domain>
+  </DD_Attribute>
+  
   <DD_Attribute>
     <name>tile_count</name>
     <version_id>1.0</version_id>
@@ -10006,6 +10027,12 @@
       <maximum_occurrences>1</maximum_occurrences>
     </DD_Association>
     <DD_Association>
+      <identifier_reference>throughput_correction</identifier_reference>
+      <reference_type>attribute_of</reference_type>
+      <minimum_occurrences>0</minimum_occurrences>
+      <maximum_occurrences>1</maximum_occurrences>
+    </DD_Association>
+    <DD_Association>
       <identifier_reference>Radiometric_Correction_File</identifier_reference>
       <reference_type>component_of</reference_type>
       <minimum_occurrences>0</minimum_occurrences>
@@ -11290,6 +11317,12 @@ product_flag.</definition>
       <identifier_reference>tdi_line_rate_code</identifier_reference>
       <reference_type>attribute_of</reference_type>
       <minimum_occurrences>0</minimum_occurrences>
+      <maximum_occurrences>1</maximum_occurrences>
+    </DD_Association>
+    <DD_Association>
+      <identifier_reference>Data_Processing</identifier_reference>
+      <reference_type>parent_of</reference_type>
+      <minimum_occurrences>1</minimum_occurrences>
       <maximum_occurrences>1</maximum_occurrences>
     </DD_Association>
   </DD_Class>  
