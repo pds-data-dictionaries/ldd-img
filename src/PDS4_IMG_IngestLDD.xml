@@ -298,9 +298,8 @@
     - Added new class "Framelets" and associated attributes (R. Alanis)
     - Added new class "Framelet" and associated attributes (R. Alanis)
     - Added new attribute "throughput_correction" to Radiometric_Correction Class (R. Alanis)
-    - Updated "Time_Delay_Integration" Class to inherit from Data Processing (R. Alanis)
   </comment>
-  <last_modification_date_time>2026-12-03T23:00Z</last_modification_date_time>
+  <last_modification_date_time>2026-12-04T23:00Z</last_modification_date_time>
 
 
 
@@ -9472,7 +9471,7 @@
         <identifier_reference>Image_Compression_Segment</identifier_reference>
         <reference_type>component_of</reference_type>
         <minimum_occurrences>0</minimum_occurrences>
-        <maximum_occurrences>1</maximum_occurrences>
+        <maximum_occurrences>*</maximum_occurrences>
     </DD_Association>
     <DD_Association>
         <identifier_reference>chrominance_positioning</identifier_reference>
